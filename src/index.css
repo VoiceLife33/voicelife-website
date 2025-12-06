@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Professional Blue-Gray Palette for Trust & Innovation */
+    --background: 220 60% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 50% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 50% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Vibrant Blue Primary for Innovation */
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Subtle Gray Secondary */
+    --secondary: 220 30% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted for Backgrounds */
+    --muted: 220 30% 10%;
+    --muted-foreground: 210 15% 70%;
+
+    /* Accent Cyan for Highlights */
+    --accent: 190 95% 40%;
+    --accent-foreground: 220 25% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* High Contrast Borders */
+    --border: 220 30% 15%;
+    --input: 220 30% 12%;
+    --ring: 210 100% 45%;
+
+    --radius: 0.75rem;
+    
+    /* Professional Gradients */
+    --hero-gradient: linear-gradient(135deg, hsl(220 60% 5%) 0%, hsl(220 50% 8%) 50%, hsl(210 50% 10%) 100%);
+    --glow: 0 0 50px hsl(210 100% 45% / 0.25);
+    --glow-strong: 0 0 60px hsl(210 100% 45% / 0.4);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Success & Info Colors */
+    --success: 142 76% 36%;
+    --info: 210 100% 45%;
+    --warning: 38 92% 50%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 210 100% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 210 100% 56%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 210 100% 56%;
+  }
+
+  .dark {
+    --background: 220 60% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 50% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 50% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 30% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 30% 10%;
+    --muted-foreground: 210 15% 70%;
+
+    --accent: 190 95% 40%;
+    --accent-foreground: 220 25% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 15%;
+    --input: 220 30% 12%;
+    --ring: 210 100% 45%;
+    
+    --sidebar-background: 220 50% 7%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 210 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 40% 10%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 220 30% 12%;
+    --sidebar-ring: 210 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+  
+  /* High Contrast for Technical Content */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-foreground;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  p {
+    @apply text-foreground/90;
+  }
+  
+  /* Ensure readability for muted text */
+  .text-muted-foreground {
+    color: hsl(var(--muted-foreground));
+  }
+  
+  /* Screen reader only utility */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  
+  .sr-only:focus,
+  .sr-only:active {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  
+  /* Focus visible styles for keyboard navigation */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary ring-2 ring-primary/50;
+  }
+  
+  /* Improve link accessibility */
+  a:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+  
+  button:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer utilities {
+  /* Hover Effects for CTAs */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-lg;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-[var(--glow-strong)];
+  }
+  
+  .hover-slide {
+    @apply transition-transform duration-300 hover:translate-x-1;
+  }
+  
+  /* Professional Gradients */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+  
+  /* Subtle Fade-in Animation */
+  .animate-fade-in-slow {
+    animation: fade-in 0.8s ease-out;
+  }
+  
+  /* Metric Counter Animation */
+  @keyframes counter-pulse {
+    0%, 100% { 
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% { 
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  }
+  
+  .animate-counter {
+    animation: counter-pulse 2s ease-in-out infinite;
+  }
+  
+  /* Video Container Constraints - Prevent Overflow on Mobile */
+  video {
+    @apply max-w-full;
+    display: block;
+  }
+  
+  /* Ensure video containers handle overflow properly */
+  video:not([class*="object-"]) {
+    @apply object-contain;
+  }
+}

@@ -1,0 +1,25 @@
+project_id = "pxioxvufdurlyrkjmekd"
+
+[functions.join-waitlist]
+verify_jwt = false
+
+[functions.book-technical-review]
+verify_jwt = false
+
+[functions.request-demo]
+verify_jwt = false
+
+[functions.request-licensing-kit]
+verify_jwt = false
+
+[functions.request-auditor-proof-pack]
+verify_jwt = false
+
+[functions.request-investor-access]
+verify_jwt = false
+
+[functions.request-research-access]
+verify_jwt = false
+
+[functions.request-developer-access]
+verify_jwt = false

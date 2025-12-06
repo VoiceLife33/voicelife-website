@@ -1,0 +1,71 @@
+/* Blue Gradient Background with White Grid Overlay */
+
+/* This can be used in any React component or HTML page */
+
+/* REACT/JSX VERSION: */
+<div className="min-h-screen relative">
+  {/* Background gradient */}
+  <div 
+    className="fixed inset-0 -z-10" 
+    style={{
+      background: 'linear-gradient(to bottom, #0A1A2F 0%, #0F2442 50%, #D4EAFE 100%)'
+    }}
+  />
+  
+  {/* Grid overlay */}
+  <div 
+    className="fixed inset-0 -z-[9]" 
+    style={{
+      backgroundImage: 'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)',
+      backgroundSize: '48px 48px'
+    }}
+  />
+  
+  {/* Your content goes here */}
+  <div className="relative">
+    {/* Content */}
+  </div>
+</div>
+
+
+/* PLAIN CSS VERSION: */
+.gradient-background {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background: linear-gradient(to bottom, #0A1A2F 0%, #0F2442 50%, #D4EAFE 100%);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -9;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+
+/* HTML USAGE: */
+<div class="min-h-screen relative">
+  <div class="gradient-background"></div>
+  <div class="grid-overlay"></div>
+  
+  <div class="relative">
+    <!-- Your content -->
+  </div>
+</div>
+
+
+/* CUSTOMIZATION OPTIONS: */
+
+/* Adjust gradient colors: */
+background: linear-gradient(to bottom, #0A1A2F 0%, #0F2442 50%, #D4EAFE 100%);
+/*                                     ^^^^^^^ dark   ^^^^^^^ mid    ^^^^^^^ light */
+
+/* Adjust grid opacity: */
+rgba(255,255,255,0.06)  /* Change 0.06 to make lines more/less visible */
+
+/* Adjust grid size: */
+background-size: 48px 48px;  /* Change 48px for larger/smaller grid cells */
